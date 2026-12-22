@@ -1,0 +1,278 @@
+/* Colours and fonts: change them here */
+:root {
+  --background: #121517;
+  --surface: #1a1f22;
+  --text: #edf2ef;
+  --muted: #a3afa9;
+  --accent: #6ee7a8;
+  --border: #2c3438;
+  --heading-font: "Bricolage Grotesque", sans-serif;
+  --body-font: "Figtree", sans-serif;
+  color-scheme: dark;
+}
+
+/* Basic reset and page defaults */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--body-font);
+  line-height: 1.7;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--heading-font);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Navigation: stays at the top while scrolling */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 16px 5%;
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font: 700 1.3rem var(--heading-font);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.menu-button {
+  display: none;
+  padding: 6px 16px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+/* Page width shared by the hero and sections */
+.hero,
+.section {
+  width: min(1000px, 90%);
+  margin: 0 auto;
+  padding: 64px 0;
+}
+
+.section {
+  border-top: 1px solid var(--border);
+}
+
+.hero {
+  padding: 100px 0;
+  animation: appear 0.8s ease both;
+}
+
+.hero p {
+  max-width: 650px;
+}
+
+.hero h1 {
+  margin: 8px 0;
+  font-size: clamp(3.5rem, 14vw, 8rem);
+}
+
+.hero-title {
+  color: var(--accent);
+  font-size: 1.3rem;
+}
+
+/* Green dot beside the availability text */
+.availability::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Buttons */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.button-primary {
+  background: var(--accent);
+  color: var(--background);
+  font-weight: 600;
+}
+
+/* Grid: two columns when there is room, otherwise one */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+  gap: 20px;
+}
+
+.card {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.project {
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.project:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+/* Small technology labels */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 3px 12px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.row {
+  margin-bottom: 20px;
+  padding-left: 20px;
+  border-left: 3px solid var(--accent);
+}
+
+.row h3,
+.row p {
+  margin: 4px 0;
+}
+
+footer {
+  padding: 30px 5% 80px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Back to top: hidden until JavaScript adds "visible" */
+.back-to-top {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  padding: 8px 14px;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  visibility: hidden;
+}
+
+.back-to-top.visible {
+  visibility: visible;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Phones and tablets */
+@media (max-width: 900px) {
+  .menu-button {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 12px;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+}
+
+/* For people who turn off motion on their device */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
